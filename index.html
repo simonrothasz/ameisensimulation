@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ameisen auf Nahrungssuche</title><style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#25252a;background:#f4f4f6;font-size:18px}*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden}main{height:calc(100dvh - 60px);position:relative;display:flex;flex-direction:column}#impulse{height:64px;flex-shrink:0;margin:0;padding:16px 4vw 0;text-align:center;font-size:clamp(20px,2.1vw,32px)}svg{width:100%;flex:1;min-height:0}footer{height:60px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px}button,select{font:inherit;color:inherit;background:transparent;border:0;padding:7px;cursor:pointer}button:hover,select:hover{background:#f1e8f7}button:disabled{opacity:.3;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #703795;outline-offset:2px}#settings{position:absolute;bottom:62px;left:0;right:0;background:#f4f4f6;padding:12px 24px;text-align:center}#settings label{margin:0 12px}#clock{position:absolute;right:4vw;top:76px;font-variant-numeric:tabular-nums}#table{position:absolute;left:18px;top:90px;background:#f4f4f6}table{border-collapse:collapse;font-size:17px}td,th{padding:5px 9px;text-align:left;font-weight:normal}.edge{fill:none;stroke:#897891;stroke-width:4}.weight{font-size:27px;fill:#25252a;paint-order:stroke;stroke:#f4f4f6;stroke-width:12;stroke-linejoin:round}.node{stroke:#655e6a;stroke-width:3;fill:#f4f4f6}.node-label{font-size:28px;fill:#25252a;text-anchor:middle;dominant-baseline:middle}.mark{font-size:23px;fill:#655e6a;text-anchor:middle;paint-order:stroke;stroke:#f4f4f6;stroke-width:6}.caption{font-size:23px;fill:#25252a;text-anchor:middle}.term{font-size:25px;fill:#703795;text-anchor:middle}[hidden]{display:none!important}@media(max-width:900px){footer{gap:2px;font-size:14px}#settings{font-size:15px}#impulse{height:76px}#table{top:80px}table{font-size:14px}}
+main{height:calc(100dvh - 88px)}
+footer{height:88px;gap:28px;padding:8px 18px;font-size:16px}
+.navigation-group{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.navigation-label{font-size:14px;font-weight:600;letter-spacing:.02em}
+.steps{border-left:1px solid #d9d9df;padding-left:28px}
+.steps .navigation-label{color:#703795}
+.utilities{display:flex;align-items:center;gap:8px}
+#fullscreen{display:flex;align-items:center;justify-content:center;width:40px;height:40px}
+#fullscreen svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+#settings{bottom:90px}
+@media(max-width:1050px){footer{gap:12px;font-size:14px}.steps{padding-left:12px}.utilities{gap:0}.navigation-label{font-size:13px}}
+@media(max-width:760px){main{height:calc(100dvh - 124px)}footer{height:124px;flex-wrap:wrap;gap:4px 16px}.utilities{width:100%;justify-content:center}.navigation-group button{padding:5px}#settings{bottom:126px}}
+#next{background:#703795;color:#fff;padding:9px 14px;min-width:170px}
+#next:hover{background:#582575}
+footer button{min-height:38px}
+.node-label{font-size:30px;font-weight:700}
+.mark{font-size:30px;font-weight:700;fill:#155d39;stroke:none}
+.mark-box{fill:#edf6f0;stroke:#087739;stroke-width:2}
+
+.node{fill-opacity:1}
+
+
+.node-label{paint-order:stroke;stroke:#f4f4f6;stroke-width:5;stroke-linejoin:round}
+
+/* Compact lesson controls: one primary path, extra controls in options. */
+main{height:calc(100dvh - 86px)}
+#impulse{height:64px;padding:17px 180px 0 24px;text-align:left;font-size:clamp(17px,1.5vw,22px);line-height:1.35;color:#655e6a}
+#clock{top:10px;right:24px;padding:8px 14px;border:1px solid #71b58e;border-radius:10px;background:#edf6f0;color:#155d39;font-size:32px;font-weight:700;line-height:1.2}
+footer{height:86px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;padding:10px 24px;border-top:1px solid #d9d9df}
+.progress{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#655e6a}
+#phaseStatus{font-weight:600}#stepStatus{font-size:12px;color:#655e6a}
+.main-actions{display:flex;align-items:center;gap:12px}
+#next{border-radius:8px;min-width:180px;padding:12px 18px;font-weight:600}
+#back{border-radius:8px}
+.utilities{justify-self:end;display:flex;gap:8px}
+#settingsToggle{border-radius:8px;color:#655e6a}
+#settings{bottom:86px;left:auto;right:20px;max-width:680px;border:1px solid #d9d9df;border-radius:12px;padding:18px;text-align:left;box-shadow:0 6px 24px #00000014;z-index:5}
+#settings label{display:inline-block;margin:8px}#settings button{border-radius:6px}
+.extra-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid #d9d9df}
+@media(max-width:760px){
+main{height:calc(100dvh - 112px)}
+footer{height:112px;grid-template-columns:1fr auto;gap:6px 12px;padding:8px 14px}
+.progress{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;font-size:12px}
+.main-actions{gap:4px}.utilities{width:auto;gap:0}#next{min-width:150px;padding:10px}
+#settings{bottom:112px;left:10px;right:10px}
+#impulse{height:76px;padding:14px 145px 0 16px;font-size:17px}
+#clock{right:14px;top:10px;font-size:28px;padding:8px 10px}
+}
+
+footer{display:flex;justify-content:center;position:relative}
+.main-actions{gap:16px}
+#back,#next{min-width:140px;padding:12px 20px;font-size:18px}
+#back{border:1px solid #d9d9df}
+.utilities{position:absolute;right:20px}
+@media(max-width:760px){main{height:calc(100dvh - 86px)}footer{height:86px;padding-right:140px;gap:8px}#back,#next{min-width:100px;padding:10px;font-size:16px}.main-actions{gap:8px}.utilities{right:10px}#settings{bottom:86px}}
+
+.mode-switch{display:flex;align-self:center;gap:4px;padding:4px;margin:12px 0 0;background:#eeeaf3;border-radius:10px;flex-shrink:0}
+.mode-switch button{min-width:120px;padding:9px 20px;border-radius:7px;font-size:16px;font-weight:600}
+.mode-switch button[aria-pressed="true"]{background:#703795;color:white}
+#clock{top:68px}
+#table{top:140px}
+@media(max-width:760px){.mode-switch{margin-top:8px}.mode-switch button{padding:7px 16px;min-width:100px}#clock{top:59px}}
+
+.current-label{font-size:12px;font-weight:700;fill:#703795;text-anchor:middle}
+
+#lesson[data-mode="dijkstra"]{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 64px minmax(0,1fr)}
+#lesson[data-mode="dijkstra"] .mode-switch{grid-column:1/-1;justify-self:center}
+#lesson[data-mode="dijkstra"] #impulse{grid-column:1/-1;padding-right:24px}
+#lesson[data-mode="dijkstra"] #network{grid-column:1;grid-row:3;height:100%}
+#lesson[data-mode="dijkstra"] #table{position:static;grid-column:2;grid-row:3;align-self:start;margin:12px 16px 0 0;max-height:100%;overflow:auto;border:1px solid #d9d9df;border-radius:10px;padding:12px;background:#fff}
+#table table{width:100%;font-size:16px}#table td,#table th{padding:10px 6px;border-bottom:1px solid #eaeaf0}
+#table thead th{font-size:13px;font-weight:600;color:#655e6a}#table tbody th{font-weight:700}
+.current-row{background:#f1e8f7;color:#562977}.current-row th{box-shadow:inset 4px 0 #703795}
+
+.old-distance{font-size:14px}.table-key{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;font-size:12px}
+.table-key span{padding:5px 8px;border-radius:4px}.key-current{background:#f1e8f7;color:#562977}
+@media(max-width:900px){#lesson[data-mode="dijkstra"]{grid-template-columns:minmax(0,1fr) 250px}#table table{font-size:14px}#table td,#table th{padding:8px 4px}}
+@media(max-width:580px){#lesson[data-mode="dijkstra"]{grid-template-columns:1fr;grid-template-rows:auto auto 280px auto;overflow:auto}#lesson[data-mode="dijkstra"] #table{grid-column:1;grid-row:4;margin:0 12px 16px}#lesson[data-mode="dijkstra"] #impulse{height:auto;min-height:64px}}
+.table-key{margin-top:14px;margin-bottom:0}
+
+#lesson[data-mode="dijkstra"]{grid-template-columns:minmax(0,1fr) clamp(460px,43vw,650px)}
+.history-scroll{overflow-x:auto}.history-table{table-layout:fixed;min-width:420px}
+#table .history-table th,#table .history-table td{text-align:center;padding:11px 5px;white-space:nowrap}
+#table .history-table th:first-child{width:76px}
+.history-table .current-row{background:transparent;color:inherit}
+.history-table .current-row>th{background:#f1e8f7;color:#562977;box-shadow:none}
+
+.history-table .settled-cell{font-weight:700}
+.history-table .current-cell{background:#f1e8f7;color:#562977;box-shadow:inset 0 0 0 2px #703795;font-weight:700}
+.table-key small{color:#655e6a;line-height:1.4}
+@media(max-width:1100px){
+#lesson[data-mode="dijkstra"]{grid-template-columns:1fr;grid-template-rows:auto auto minmax(240px,38vh) auto;overflow-y:auto}
+#lesson[data-mode="dijkstra"] #table{grid-column:1;grid-row:4;margin:0 20px 20px;max-height:none;overflow:visible}
+#lesson[data-mode="dijkstra"] #impulse{height:auto;min-height:64px}
+#table .history-table{font-size:15px}
+.table-key{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+}
+
+#lesson[data-mode="dijkstra"]{grid-template-columns:minmax(0,1fr) clamp(460px,43vw,650px)}
+.history-table{min-width:460px}
+
+
+
+@media(max-width:1100px){#lesson[data-mode="dijkstra"]{grid-template-columns:1fr}}
+
+.mark-box.pending{fill:#f4f4f6;stroke:#897891}.mark.pending{fill:#703795}
+.mark-box.current{fill:#f1e8f7;stroke:#703795}.mark.current{fill:#562977}
+
+/* Put the reasoning beside the graph, directly above its table. */
+#lesson[data-mode="dijkstra"]{grid-template-columns:minmax(0,1fr) minmax(480px,.95fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#lesson[data-mode="dijkstra"] #impulse{display:none}
+#lesson[data-mode="dijkstra"] #network{grid-column:1;grid-row:2;width:100%;height:100%;min-width:0;display:block}
+#calculation{grid-column:2;grid-row:2;min-height:0;overflow:auto;padding:20px 24px 20px 8px}
+#lesson[data-mode="dijkstra"] #table{position:static;display:block;grid-column:auto;grid-row:auto;margin:0;padding:14px;max-height:none;overflow:visible}
+#table .history-table{font-size:17px}
+.history-table .compared-cell{outline:2px dashed #655e6a;outline-offset:-3px;font-weight:700}
+@media(max-width:1100px){
+#lesson[data-mode="dijkstra"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(230px,36vh) auto;overflow-y:auto}
+#lesson[data-mode="dijkstra"] #network{grid-column:1;grid-row:2}
+#calculation{grid-column:1;grid-row:3;min-width:0;overflow:visible;padding:0 18px 20px}
+#table .history-table{font-size:16px}
+}
+
+.predecessor-tick{stroke:#087739;stroke-width:7;stroke-linecap:round}
+
+/* Arrow navigation; skipping is secondary while the simulation runs. */
+
+.main-actions{display:flex;align-items:center;gap:14px}
+#back,#next{display:grid;place-items:center;width:52px;min-width:52px;height:52px;padding:0;border-radius:50%;font-size:29px;line-height:1;border:1px solid transparent;transition:background .18s,box-shadow .18s,transform .18s}
+#back{background:#fff;color:#655e6a;border-color:#ded9e3;box-shadow:0 2px 6px #35254108}
+#next{background:#703795;color:#fff;box-shadow:0 4px 12px #70379530}
+#back:hover:not(:disabled){background:#f1e8f7;color:#582575;border-color:#cbb6db}
+#next:hover:not(:disabled){background:#582575;box-shadow:0 5px 16px #70379540;transform:translateY(-2px)}
+#back:active:not(:disabled),#next:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+#back:focus-visible,#next:focus-visible{outline:3px solid #bca2ce;outline-offset:4px}
+#next[data-running="true"]{background:#e5e5ea;color:#655e6a;border-color:#d9d9df;box-shadow:none}
+#next[data-running="true"]:hover{background:#d9d9df;color:#25252a;box-shadow:0 3px 8px #25252a12}
+#back:disabled,#next:disabled{opacity:.35;box-shadow:none;cursor:default}
+@media(prefers-reduced-motion:reduce){#back,#next{transition:none}}
+
+.history-table .trace-cell{background:#dff1e5;color:#155d39;box-shadow:inset 0 0 0 2px #087739;font-weight:700}
+
+#hintsToggle{min-height:44px;padding:8px 12px;border:1px solid #d5c9df;border-radius:8px;background:#fff;color:#562977;font-size:15px;font-weight:600}
+#hintsToggle:hover,#hintsToggle[aria-expanded="true"]{background:#f1e8f7}
+.step-hint{margin-bottom:10px;padding:11px 13px;border:1px solid #ddd0e7;border-radius:8px;background:#fcf9fe;font-size:15px;line-height:1.45}
+.step-hint strong{color:#562977}.step-hint p{margin:4px 0 0}
+.history-table .settled-cell{font-weight:400;color:#655e6a}
+@media(max-width:580px){
+ #calculation{padding-inline:10px}
+ #lesson[data-mode="dijkstra"] #table{padding:7px}
+ #table .history-table{min-width:320px;font-size:14px}
+ #table .history-table th,#table .history-table td{padding:9px 2px}
+ #table .history-table th:first-child{width:58px}
+}
+
+/* Current comparison, improvement and carry-over are visually distinct. */
+.history-table .checking-cell{outline:2px dashed #703795;outline-offset:-3px;background:#faf5fe}
+.history-table .updated-cell{background:#f1e8f7;box-shadow:inset 0 0 0 2px #703795;color:#562977;font-weight:700}
+.history-table .copied-cell{background:#edf0f3;box-shadow:inset 0 0 0 2px #6a737b;color:#394650;font-weight:700}
+
+#hintsToggle{display:flex;align-items:center;gap:6px;min-height:44px}
+#hintsToggle svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.hint-label-small{display:none}
+
+@media(max-width:760px){
+ #hintsToggle{width:48px;min-width:48px;flex-direction:column;justify-content:center;gap:1px;padding:2px}
+ #hintToggleLabel{display:none}
+ .hint-label-small{display:block;font-size:9px}
+}
+
+.learning-tools{display:flex;justify-content:flex-end;margin-top:8px}
+.step-hint{position:relative;margin:10px 0 0}
+.step-hint::before{content:"";position:absolute;right:17px;top:-6px;width:10px;height:10px;transform:rotate(45deg);background:#fcf9fe;border-left:1px solid #ddd0e7;border-top:1px solid #ddd0e7}
+@media(min-width:761px){.step-hint::before{right:24px}}
+
+</style></head>
+<body><main id="lesson"><nav class="mode-switch" aria-label="Darstellung"><button id="modeAnts" aria-pressed="true">Ameisen</button><button id="modeDijkstra" aria-pressed="false">Dijkstra</button></nav><p id="impulse" aria-live="polite"></p><svg id="network" viewBox="0 0 1160 620" role="img" aria-label="Wegenetz vom Ameisenbau S zur Futterquelle Z"></svg><output id="clock"></output><aside id="calculation" hidden><div id="table" hidden></div><div class="learning-tools"><button id="hintsToggle" type="button" aria-expanded="false" aria-controls="stepHint" aria-label="Hinweise anzeigen" title="Hinweise anzeigen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4m-5-7c0-1.6-2-2.6-2-5a5 5 0 0 1 10 0c0 2.4-2 3.4-2 5v1H9z"/><path d="M12 2V1M5 5 3.5 3.5M19 5l1.5-1.5M3 10H1m20 0h2"/></svg><span id="hintToggleLabel">Hinweise anzeigen</span><span class="hint-label-small" aria-hidden="true">Hinweise</span></button></div><section id="stepHint" class="step-hint" aria-live="polite" aria-labelledby="hintTitle" hidden><strong id="hintTitle"></strong><p id="hintText"></p></section></aside></main>
+<footer>
+<div class="main-actions"><button id="back" title="Pfeil links" aria-label="Vorheriger Schritt">←</button><button id="next" title="Pfeil rechts" aria-label="Nächster Schritt">→</button></div>
+<div class="utilities"><button id="settingsToggle" aria-expanded="false" aria-controls="settings">Optionen</button><button id="fullscreen" aria-label="Vollbild" title="Vollbild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreenIcon" d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15"/></svg></button></div>
+</footer>
+<div id="settings" hidden><button id="restart">Neustart</button><label>Tempo <select id="speed"><option value="0.5">0,5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label><label><input id="autoPause" type="checkbox" checked> Denkpausen</label><label id="tableOption" hidden><input id="showTable" type="checkbox" checked> Tabelle</label></div>
+<script>
+(function(root){
+'use strict';
+const nodes=[{id:'S',x:100,y:300},{id:'A',x:330,y:120},{id:'B',x:390,y:480},{id:'C',x:700,y:120},{id:'D',x:760,y:480},{id:'Z',x:1060,y:300}];
+const edges=[['S','A',5],['S','B',4],['A','B',5],['A','C',7],['B','C',2],['B','D',6],['C','D',2],['C','Z',8],['D','Z',3]].map(([a,b,w])=>({a,b,w}));
+function anchor(node){return {x:node.x,y:node.y+12};}
+function neighbors(id){return edges.filter(e=>e.a===id||e.b===id).map(e=>({id:e.a===id?e.b:e.a,w:e.w}));}
+function experiment(){const reached={S:{time:0,from:null}},flights=[],events=[];let queue=[];
+ function send(id,time){for(const n of neighbors(id))if(!reached[n.id]){const f={from:id,to:n.id,start:time,end:time+n.w};flights.push(f);queue.push(f);}}
+ send('S',0);while(queue.length){queue.sort((a,b)=>a.end-b.end);const f=queue.shift(),first=!reached[f.to];events.push({...f,first});if(first){reached[f.to]={time:f.end,from:f.from};if(f.to==='Z')break;send(f.to,f.end);}}
+ return {reached,flights,events,end:reached.Z.time};}
+// Every ant starts at S and keeps its identity along an entire itinerary.
+// Two ants per terminal branch ensure every split remains visibly a group.
+function colony(sim){const itineraries=[];
+ function explore(id,route){const outgoing=sim.flights.filter(f=>f.from===id);if(!outgoing.length){itineraries.push(route);return;}
+ for(const f of outgoing){const next=[...route,f];if(sim.reached[f.to]?.from===f.from&&f.to!=='Z')explore(f.to,next);else itineraries.push(next);}}
+ explore('S',[]);
+ const ants=itineraries.flatMap(route=>[0,1].map(()=>({route}))).map((ant,id)=>({...ant,id}));
+ for(const ant of ants)ant.lanes=ant.route.map(f=>{const group=ants.filter(other=>other.route.includes(f));return {rank:group.indexOf(ant),count:group.length};});
+ return ants;
+}
+function antState(ant,time){
+ const f=ant.route.find(f=>time<f.end)||ant.route.at(-1);
+ const a=anchor(nodes.find(n=>n.id===f.from)),b=anchor(nodes.find(n=>n.id===f.to));
+ const progress=Math.max(0,Math.min(1,(time-f.start)/(f.end-f.start)));
+ const finished=time>=ant.route.at(-1).end;
+ return {x:a.x+(b.x-a.x)*progress,y:a.y+(b.y-a.y)*progress,
+ angle:progress===0||progress===1?0:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,
+ flight:f,finished,opacity:finished&&f.to!=='Z'?Math.max(0,1-(time-f.end)/.075):1};
+}
+function dijkstra(){
+ const dist=Object.fromEntries(nodes.map(n=>[n.id,Infinity])),prev=Object.fromEntries(nodes.map(n=>[n.id,null])),done=[];dist.S=0;const steps=[];let iteration=0;
+ function save(current,message,action,detail=null){steps.push({iteration,dist:{...dist},prev:{...prev},done:[...done],current,message,action,detail,edge:detail?[detail.from,detail.to]:null});}
+ function chain(id){const result=[id];while(prev[result[0]])result.unshift(prev[result[0]]);return result;}
+ save('S','S startet mit Distanz 0.','setup');
+ save('S','Für welche Knoten ist noch kein Weg bekannt?','initial-unknown');
+ save('S','Unbekannte Distanzen werden mit ∞ notiert.','init');
+ while(done.length<nodes.length){
+  const u=nodes.filter(n=>!done.includes(n.id)).sort((a,b)=>dist[a.id]-dist[b.id])[0].id;
+  if(!Number.isFinite(dist[u]))break;
+  iteration++;save(u,`${u} wird gewählt: kleinste offene Distanz ${dist[u]}.`,'select');
+  if(u!=='Z')for(const n of neighbors(u)){
+   if(done.includes(n.id))continue;
+   const candidate=dist[u]+n.w,old=dist[n.id],detail={from:u,to:n.id,weight:n.w,base:dist[u],old,oldPrev:prev[n.id],candidate,improved:candidate<old,candidatePath:[...chain(u),n.id],oldPath:Number.isFinite(old)?chain(n.id):[]};
+   save(u,`Weg zu ${n.id} über ${u} prüfen.`,'compare',detail);
+   if(candidate<old){dist[n.id]=candidate;prev[n.id]=u;save(u,`${n.id}: ${candidate} ← ${u} übernehmen.`,'update',detail);}
+   else save(u,`${n.id}: ${old} ← ${prev[n.id]} bleibt.`,'keep',detail);
+  }
+  if(nodes.some(n=>n.id!==u&&!done.includes(n.id)&&!Number.isFinite(dist[n.id])))save(u,'Für diese offenen Knoten ist noch kein Weg bekannt.','unknown');
+  done.push(u);save(u,u==='Z'?`Z erreicht: Distanz ${dist[u]}.`:`${u} ist abgeschlossen.`,u==='Z'?'complete':'finish');
+  if(u==='Z')break;
+ }
+ return steps;
+}
+function route(prev){const path=['Z'];while(path.at(-1)!=='S'){const p=prev[path.at(-1)];if(!p)throw Error('Kein Pfad');path.push(p);}return path;}
+const api={nodes,edges,anchor,neighbors,experiment,colony,antState,dijkstra,route};root.GraphModel=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
+
+</script><script>
+'use strict';
+const M=GraphModel,sim=M.experiment(),steps=M.dijkstra();
+const antPath=M.route(Object.fromEntries(Object.entries(sim.reached).map(([k,v])=>[k,v.from])));
+const finalStep=steps.at(-1),dijkstraPath=M.route(finalStep.prev);
+const completedRows=steps.filter(step=>['init','finish','complete'].includes(step.action));
+// The table stops showing pairs once a node is settled. Mark its last visible pair.
+const traceRows=new Map(dijkstraPath.map(node=>[node,completedRows.findLastIndex(row=>!row.done.includes(node)&&row.dist[node]===finalStep.dist[node]&&row.prev[node]===finalStep.prev[node])]));
+function historyRows(at){const current=steps[at];return completedRows.slice(0,current.iteration+(['init','finish','complete'].includes(current.action)?1:0));}
+const ants=M.colony(sim);
+const $=id=>document.getElementById(id),svg=$('network'),NS='http://www.w3.org/2000/svg';
+let phase=0,stage=0,time=0,playing=false,last=null,elapsed=0,targetTime=null,dwell=0,arrivalPending=false,arrivalFade=0,departureFading=false,departureTime=0,traceStep=0,visualLast=null;
+const secondsPerUnit=4;
+const points=Object.fromEntries(M.nodes.map(n=>[n.id,M.anchor(n)]));
+function el(tag,attrs={},text,parent=svg){const e=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}
+function pathEdge(a,b,path){return path.slice(0,-1).some((n,i)=>(n===a&&path[i+1]===b)||(n===b&&path[i+1]===a));}
+function maxStage(){return phase===4?steps.length-1:1;}
+function activePath(){return phase===4?dijkstraPath:antPath;}
+function pause(){playing=false;last=null;elapsed=0;}
+function setPhase(p){traceStep=0;departureFading=false;arrivalPending=false;arrivalFade=0;visualLast=null;pause();targetTime=null;dwell=0;phase=Math.max(0,Math.min(4,p));stage=0;time=0;if(phase===4)$('showTable').checked=true;render();}
+function move(dir){traceStep=0;departureFading=false;pause();targetTime=null;arrivalPending=false;if(dir<0)arrivalFade=0;if(phase===1){const ts=[0,...new Set(sim.events.map(e=>e.end))];if(dir>0&&time<sim.end){targetTime=ts.find(t=>t>time+.00001)??sim.end;dwell=0;playing=true;}else if(dir<0)time=[...ts].reverse().find(t=>t<time-.00001)??0;}else stage=Math.max(0,Math.min(maxStage(),stage+dir));render();}
+function arrive(end){time=end;dwell=.65;arrivalFade=0;arrivalPending=sim.events.find(e=>e.end===time)?.first??false;}
+function backward(){
+ if(traceStep>0){traceStep--;render();return;}
+ if(departureFading){pause();time=departureTime;departureFading=false;arrivalFade=0;render();return;}
+ if(phase===1&&!playing&&!arrivalPending&&sim.events.some(e=>e.end===time&&e.first)){arrivalPending=true;render();return;}
+ const atStart=phase===1?time===0:stage===0;
+ if(atStart&&phase===1){setPhase(0);stage=1;render();return;}
+ move(-1);
+}
+function advance(){
+ if(phase===1&&arrivalPending){arrivalPending=false;render();return;}
+ if(playing){departureFading=false;if(phase===1){arrive(sim.events.find(e=>e.end>time+1e-8)?.end??sim.end);targetTime=null;}pause();render();return;}
+ if(phase===1&&time<sim.end&&!playing&&sim.events.some(e=>e.end===time&&!e.first)){departureTime=time;move(1);departureFading=true;arrivalFade=0;visualLast=null;render();return;}
+ const finished=phase===1?time>=sim.end:stage>=maxStage();
+ if(finished){if(phase===1||phase===4){traceStep=Math.min(traceStep+1,activePath().length);render();return;}if(phase===0){setPhase(1);move(1);}return;}
+ move(1);
+}
+const displayDistance=d=>d===Infinity?'∞':d;
+const displayPair=(dist,prev)=>dist===Infinity?'∞':`(${dist}, ${prev??'–'})`;
+let hintsEnabled=false,tableKey='';
+function carriedExample(s){
+ if(s.action!=='finish')return null;
+ const adjacent=new Set(M.neighbors(s.current).map(n=>n.id));
+ return M.nodes.find(n=>!s.done.includes(n.id)&&!adjacent.has(n.id)&&Number.isFinite(s.dist[n.id]))?.id??null;
+}
+function stepHint(s){
+ if(traceStep){
+  if(traceStep===dijkstraPath.length)return ['Kürzester Weg',`${[...dijkstraPath].reverse().join(' → ')} ist der kürzeste Weg von S nach Z. Seine Länge ist ${finalStep.dist.Z}.`];
+  const from=dijkstraPath[traceStep-1],prev=dijkstraPath[traceStep];
+  return ['Vorgänger ablesen',`Das letzte Zahlenpaar in Spalte ${from} ist ${displayPair(finalStep.dist[from],prev)}. ${prev} ist der Vorgänger von ${from}.`];
+ }
+ if(s.action==='setup')return ['Startknoten','Bei S steht (0, –), weil der Weg vom Start zu sich selbst die Länge 0 hat und S keinen Vorgänger hat.'];
+ if(s.action==='initial-unknown')return ['Unbekannte Distanzen','Zu den markierten Knoten ist zu Beginn noch kein Weg bekannt.'];
+ if(s.action==='init')return ['Startzeile','Bei den übrigen Knoten steht ∞, weil zu ihnen noch kein Weg bekannt ist.'];
+ if(s.action==='unknown')return ['Unbekannte Distanzen','Auch nach diesem Durchlauf ist zu den markierten Knoten noch kein Weg bekannt.'];
+ if(s.action==='select')return ['Aktueller Knoten',`${s.current} wird ausgewählt, weil er mit ${s.dist[s.current]} die kleinste Distanz der offenen Knoten hat.`];
+ const d=s.detail;
+ if(d){
+  const sum=`${d.base} + ${d.weight} = ${d.candidate}`,old=displayPair(d.old,d.oldPrev);
+  if(s.action==='compare')return ['Neue Distanz',`Über ${d.from} kostet der Weg zu ${d.to} ${sum}. ${d.old===Infinity?`Zu ${d.to} war bisher kein Weg bekannt.`:`Der bisher beste Wert in Spalte ${d.to} ist ${d.old}.`}`];
+  if(s.action==='update')return ['Eintrag verbessert',`${d.old===Infinity?`Über ${d.from} ist erstmals ein Weg zu ${d.to} bekannt.`:`${d.candidate} ist kleiner als ${d.old}.`} Für ${d.to} steht deshalb ${displayPair(d.candidate,d.from)}.`];
+  return ['Eintrag unverändert',`Der Weg über ${d.from} kostet ${sum}. Das ist nicht weniger als ${d.old}. Deshalb bleibt für ${d.to} der Eintrag ${old}.`];
+ }
+ if(s.action==='complete')return ['Letzter Durchlauf','Auch Z ist abgeschlossen. Das letzte Zahlenpaar in Spalte Z enthält die kürzeste Distanz und den Vorgänger.'];
+ const carried=carriedExample(s);
+ if(carried)return ['Eintrag aus der vorigen Zeile',`Zwischen ${s.current} und ${carried} gibt es keine direkte Kante. Deshalb wird ${carried} in diesem Durchlauf nicht geprüft. ${displayPair(s.dist[carried],s.prev[carried])} wird unverändert aus der vorigen Zeile übernommen und gilt weiter für den Weg von S nach ${carried}.`];
+ const hadUnknown=steps[stage-1]?.action==='unknown';
+ return ['Knoten abgeschlossen',`Die kürzeste Distanz zu ${s.current} steht fest. Der Strich in seiner Spalte kennzeichnet den abgeschlossenen Knoten.${hadUnknown?' Bei den noch unbekannten Distanzen steht ∞.':''}`];
+}
+function renderHints(abstract,s){
+ const button=$('hintsToggle');
+ button.setAttribute('aria-expanded',String(hintsEnabled));
+ const label=hintsEnabled?'Hinweise ausblenden':'Hinweise anzeigen';
+ button.hidden=!abstract;
+ button.setAttribute('aria-label',label);
+ button.setAttribute('title',label);
+ $('hintToggleLabel').textContent=label;
+ $('stepHint').hidden=!abstract||!hintsEnabled;
+ if(abstract&&hintsEnabled){
+  const [title,body]=stepHint(s);
+  $('hintTitle').textContent=title;$('hintText').textContent=body;
+ }
+}
+function renderTable(path,traceDone){
+ const finished=historyRows(stage),current=steps[stage];
+ const pending=!finished.length||current.iteration>finished.at(-1).iteration;
+ const rows=pending?[...finished,current]:finished,key=`${stage}:${traceStep}`;
+ const decided=new Set();
+ if(pending)for(let i=stage;steps[i]?.iteration===current.iteration;i--){
+  const step=steps[i];
+  if(step.action==='update'||step.action==='keep')decided.add(step.detail.to);
+ }
+ if(key===tableKey)return;
+ tableKey=key;
+ const table=$('table'),scroll=table.querySelector?.('.history-scroll')?.scrollLeft??0;
+ const traced=new Set(path.slice(0,traceStep+(traceDone?1:0)));
+ const carried=carriedExample(current);
+ table.innerHTML='<div class="history-scroll"><table class="history-table" aria-label="Dijkstra-Tabelle zum Mitschreiben"><thead><tr><th scope="col">Durchlauf</th>'+M.nodes.map(n=>`<th scope="col">${n.id}</th>`).join('')+'</tr></thead><tbody>'+rows.map((row,index)=>{
+  const latest=index===rows.length-1,draft=pending&&latest;
+  return `<tr data-iteration="${index}" data-status="${draft?'working':'finished'}" class="${latest?'current-row':''}"><th scope="row">${index===0?'Start':row.current}</th>`+M.nodes.map(n=>{
+   const closed=row.done.includes(n.id),previous=rows[index-1],wasClosed=previous?.done.includes(n.id);
+   const knownStart=index===0&&n.id==='S';
+   const unknown=row.dist[n.id]===Infinity&&!closed;
+   const pendingUnknown=draft&&unknown&&['initial-unknown','unknown'].includes(current.action);
+   const revealedUnknown=latest&&!draft&&!traceStep&&unknown&&['initial-unknown','unknown'].includes(steps[stage-1]?.action);
+   const target=draft&&current.detail?.to===n.id,waiting=draft&&!closed&&!knownStart&&!decided.has(n.id);
+   const carriedNow=latest&&!draft&&!traceStep&&carried===n.id;
+   const highlight=carriedNow?'copied-cell':knownStart&&current.action==='setup'?'current-cell':pendingUnknown?'checking-cell unknown-cell':revealedUnknown?'updated-cell unknown-revealed-cell':target?({compare:'checking-cell',update:'updated-cell',keep:'copied-cell'}[current.action]??''):'';
+   const css=[closed?'settled-cell':'',highlight,traced.has(n.id)&&traceRows.get(n.id)===index?'trace-cell':''].filter(Boolean).join(' ');
+   const entry=closed?'–':waiting?'':displayPair(row.dist[n.id],row.prev[n.id]);
+   const title=closed?`${wasClosed?'Bereits':'In diesem Durchlauf'} abgeschlossen. ${n.id}: Distanz ${displayDistance(row.dist[n.id])}`:waiting?`${n.id}: ${pendingUnknown?'Weg noch nicht bekannt':target?'wird gerade geprüft':'noch nicht eingetragen'}`:`${carriedNow?'Ohne direkte Kante unverändert übernommen: ':target?current.action==='update'?'Verbessert: ':'Unverändert übernommen: ':''}${n.id}: Distanz ${displayDistance(row.dist[n.id])}, Vorgänger ${row.prev[n.id]??'keiner'}`;
+
+   return `<td class="${css}" data-node="${n.id}" title="${title}">${entry}</td>`;
+  }).join('')+'</tr>';
+ }).join('')+'</tbody></table></div>';
+ const scroller=table.querySelector?.('.history-scroll');if(scroller)scroller.scrollLeft=scroll;
+}
+function render(){svg.replaceChildren();const abstract=phase===4,s=steps[stage];
+ const prior=phase===4&&stage>0?steps[stage-1]:null;
+ const changed=prior?M.nodes.filter(n=>prior.dist[n.id]!==s.dist[n.id]).map(n=>n.id):[];
+ $('lesson').setAttribute('data-mode',phase===4?'dijkstra':'ants');
+
+ $('impulse').textContent='';
+ $('modeAnts').setAttribute('aria-pressed',phase!==4);$('modeDijkstra').setAttribute('aria-pressed',phase===4);
+ $('next').textContent=playing?'⇥':'→';
+ $('next').setAttribute('data-running',String(playing));
+ const path=activePath(),traceDone=traceStep===path.length;
+ const readyToReveal=!traceDone&&(abstract?s.action==='complete':phase===1&&time>=sim.end&&!playing&&!arrivalPending);
+ const nextLabel=playing?'Animation überspringen, zur nächsten Ankunft':readyToReveal?(traceStep===path.length-1?'Kürzesten Weg anzeigen':'Nächsten Vorgänger anzeigen'):'Nächster Schritt';
+ $('next').setAttribute('aria-label',nextLabel);
+ $('next').setAttribute('title',(playing?'Zur nächsten Ankunft springen':readyToReveal?nextLabel:'Weiter')+' · Pfeil rechts');
+ $('calculation').hidden=!abstract;
+ const shownPath=traceStep>0?path.slice(0,traceStep+1):[];
+ svg.setAttribute('aria-label',traceDone?'Kürzester Weg: '+[...shownPath].reverse().join(' → '):traceStep?'Rückwärts: '+shownPath.join(' → '):'Wegenetz vom Ameisenbau S zur Futterquelle Z');
+ for(const e of M.edges){const a=points[e.a],b=points[e.b],on=pathEdge(e.a,e.b,shownPath),muted=traceDone&&!on;const active=abstract&&!traceStep&&s.edge&&s.edge.includes(e.a)&&s.edge.includes(e.b);
+ el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:on?'edge path-edge':'edge',style:`stroke:${on?'#087739':active?'#703795':'#897891'};opacity:${muted?.2:1};stroke-width:${on||active?7:4}`});
+ const length=Math.hypot(b.x-a.x,b.y-a.y);
+ el('text',{x:(a.x+b.x)/2+(b.y-a.y)/length*18,y:(a.y+b.y)/2-(b.x-a.x)/length*18,class:'weight',opacity:muted?.4:1},e.w);
+ }
+ for(const n of M.nodes){let fill='#f4f4f6',stroke='#655e6a';if(phase===4){if(s.current===n.id){fill='#f1e8f7';stroke='#703795';}else if(s.done.includes(n.id)){fill='#dff1e5';stroke='#087739';}else if(Number.isFinite(s.dist[n.id])){fill='#f4f4f6';stroke='#655e6a';}}
+ const visited=(phase===0&&stage>=1&&n.id==='S')||(phase===1&&(sim.reached[n.id]?.time<time||sim.reached[n.id]?.time===time&&!arrivalPending));
+ if(visited){fill='#dff1e5';stroke='#087739';}
+ const current=phase===4&&s.current===n.id,updated=changed.includes(n.id);
+ const nodeStyle=`fill:${fill};stroke:${stroke};stroke-width:${current?6:3}`;
+ if(current)el('circle',{cx:n.x,cy:n.y,r:53,fill:'none',stroke:'#703795','stroke-width':3,'data-emphasis':'current'});
+
+ el('circle',{cx:n.x,cy:n.y,r:46,class:'node',style:nodeStyle,'data-node':n.id,'data-current':current,'data-changed':updated});
+ el('circle',{cx:points[n.id].x,cy:points[n.id].y,r:3,fill:stroke,'data-anchor':n.id});
+ if(!abstract&&(n.id==='S'||n.id==='Z'))el('text',{x:n.x,y:n.y+116,class:'caption'},n.id==='S'?'Ameisenbau':'Futterquelle');
+ let mark='',predecessor=null;
+ if(phase===4){const awaitingStartReveal=['setup','initial-unknown'].includes(s.action)&&s.dist[n.id]===Infinity;mark=awaitingStartReveal?'':String(displayDistance(s.dist[n.id]));predecessor=s.prev[n.id];}
+ else if(visited){const r=sim.reached[n.id];mark=String(r.time);predecessor=r.from;}
+ if(mark){const y=n.y<200?n.y-66:n.y+82;
+ const markState=phase!==4?'settled':current?'current':s.done.includes(n.id)?'settled':'pending';
+ el('text',{x:n.x,y,class:'mark '+markState,'data-mark-node':n.id,'data-mark-state':markState},mark);
+ if(predecessor){const a=points[n.id],b=points[predecessor],length=Math.hypot(b.x-a.x,b.y-a.y),dx=(b.x-a.x)/length,dy=(b.y-a.y)/length,offsetX=a.x-n.x,offsetY=a.y-n.y,dot=offsetX*dx+offsetY*dy,border=-dot+Math.sqrt(dot*dot+46*46-offsetX*offsetX-offsetY*offsetY),x=a.x+dx*border,y=a.y+dy*border;
+ const tick=el('line',{x1:x,y1:y,x2:x+dx*26.4,y2:y+dy*26.4,style:'stroke-linecap:butt',class:'predecessor-tick '+markState,'data-predecessor-node':n.id,'data-predecessor':predecessor});
+ el('title',{},n.id+' kommt von '+predecessor,tick);
+ }
+ }
+ }
+ if(phase===0||phase===1){for(const ant of ants){const state=M.antState(ant,time);if(departureFading&&state.finished&&state.flight.end===departureTime&&state.flight.to!=='Z')state.opacity=Math.max(0,1-arrivalFade/.6);if(state.opacity<=0)continue;const f=state.flight,key=`${f.from}-${f.to}`,g=el('g',{transform:`translate(${state.x} ${state.y}) rotate(${state.angle}) scale(1.15)`,opacity:state.opacity,'data-ant':ant.id,'data-flight':key});
+ for(const offset of [-5,0,5])el('ellipse',{cx:offset,cy:0,rx:3,ry:2.4,fill:'#25252a'},undefined,g);
+ const gait=time>=ant.route.at(-1).end?0:(Math.floor(time*8)%2===0?-.7:.7);
+ for(const offset of [-4,0,4])el('path',{d:`M ${offset-2+gait} -6 L ${offset} 0 L ${offset-2-gait} 6`,stroke:'#25252a','stroke-width':1.2,fill:'none'},undefined,g);
+ }
+ }
+ // Keep letters readable above ants passing through a node.
+ for(const n of M.nodes)el('text',{x:n.x,y:n.y-12,class:'node-label'},n.id);
+ if(traceDone)el('text',{x:580,y:609,class:'route-result',style:'font-size:30px;font-weight:700;fill:#155d39;text-anchor:middle'},`${[...path].reverse().join(' → ')} · Länge ${abstract?finalStep.dist.Z:sim.end}`);
+ $('clock').hidden=phase!==1;
+ $('clock').textContent=phase===1?`t = ${time.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})}`:'';
+ $('back').disabled=(phase===0||phase===4)&&stage===0;$('next').disabled=traceDone;
+ $('tableOption').hidden=phase!==4;
+ $('table').hidden=phase!==4||!$('showTable').checked;
+ renderHints(abstract,s);
+ if(abstract)renderTable(path,traceDone);
+
+}
+function tick(now){
+ const visualDelta=visualLast===null?0:Math.max(0,Math.min((now-visualLast)/1000,.1));visualLast=now;
+ const fading=departureFading;
+ if(fading){arrivalFade=Math.min(.6,arrivalFade+visualDelta);if(arrivalFade>=.6)departureFading=false;}
+ if(playing){if(last===null)last=now;const delta=Math.min((now-last)/1000,.1)*Number($('speed').value);last=now;
+ if(phase===1){
+ if(dwell>0){dwell=Math.max(0,dwell-delta);}else{
+ const limit=targetTime??sim.end,nextEvent=sim.events.find(e=>e.end>time+1e-8)?.end??sim.end;
+ const target=Math.min(limit,nextEvent,time+delta/secondsPerUnit);time=target;
+ if(time>=nextEvent-1e-8){arrive(nextEvent);
+ if(arrivalPending||$('autoPause').checked)pause();}
+ if(time>=limit-1e-8){time=limit;targetTime=null;pause();}
+ }
+ }else{elapsed+=delta;if(elapsed>=1.8){elapsed=0;stage=Math.min(stage+1,maxStage());if(stage===maxStage()||$('autoPause').checked)pause();}}
+ render();}else if(fading)render();requestAnimationFrame(tick);
+}
+ $('back').onclick=backward;$('next').onclick=advance;$('restart').onclick=()=>setPhase(phase===4?4:0);
+ $('modeAnts').onclick=()=>setPhase(0);$('modeDijkstra').onclick=()=>setPhase(4);
+ $('settingsToggle').onclick=()=>{$('settings').hidden=!$('settings').hidden;$('settingsToggle').setAttribute('aria-expanded',!$('settings').hidden);};$('showTable').onchange=render;
+ $('hintsToggle').onclick=()=>{hintsEnabled=!hintsEnabled;renderHints(phase===4,steps[stage]);if(hintsEnabled) $('stepHint').scrollIntoView?.({block:'nearest'});};
+ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').setAttribute('title','Vollbild alternativ mit F11 öffnen');$('fullscreen').setAttribute('aria-label','Vollbild alternativ mit F11 öffnen');}};
+ document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement,label=active?'Vollbild beenden':'Vollbild';$('fullscreen').setAttribute('aria-label',label);$('fullscreen').setAttribute('title',label);$('fullscreen').setAttribute('aria-pressed',active);$('fullscreenIcon').setAttribute('d',active?'M3 9H9V3 M15 3V9H21 M3 15H9V21 M15 21V15H21':'M9 3H3V9 M15 3H21V9 M3 15V21H9 M21 15V21H15');});
+ document.addEventListener('keydown',e=>{if(e.target.matches('input,select')||(e.key===' '&&e.target.matches('button'))||e.altKey||e.ctrlKey||e.metaKey)return;const actions={' ':advance,ArrowLeft:backward,ArrowRight:advance};if(actions[e.key]){e.preventDefault();actions[e.key]();}});
+ render();requestAnimationFrame(tick);
+
+
+
+
+</script></body></html>
